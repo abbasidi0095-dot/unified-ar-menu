@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D AR Menu</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f0f0f0; }
+        .menu-header { background: #333; color: white; padding: 20px; text-align: center; }
+        .content { display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        model-viewer { width: 100%; max-width: 500px; height: 400px; background: #ddd; border-radius: 10px; }
+        .menu-list { display: flex; gap: 10px; margin-top: 20px; }
+        button { padding: 10px 20px; cursor: pointer; border: none; background: #ff5722; color: white; border-radius: 5px; font-weight: bold; }
+        button:hover { background: #e64a19; }
+    </style>
+</head>
+<body>
+    <div class="menu-header"><h1>Delicious AR Menu</h1></div>
+    <div class="content">
+        <model-viewer id="model-viewer" 
+            src="https://raw.githubusercontent.com/abbasidi0095-dot/clicky-assets/master/burger.glb" 
+            auto-rotate camera-controls ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+        </model-viewer>
+        <div class="menu-list">
+            <button onclick="setModel('burger')">Burger</button>
+            <button onclick="setModel('pizza')">Pizza</button>
+            <button onclick="setModel('cola')">Cola</button>
+        </div>
+    </div>
+    <script>
+        const models = {
+            burger: 'https://raw.githubusercontent.com/abbasidi0095-dot/clicky-assets/master/burger.glb',
+            pizza: 'https://raw.githubusercontent.com/abbasidi0095-dot/clicky-assets/master/pizza.glb',
+            cola: 'https://raw.githubusercontent.com/abbasidi0095-dot/clicky-assets/master/cola.glb'
+        };
+        function setModel(item) {
+            const mv = document.getElementById('model-viewer');
+            mv.src = models[item];
+        }
+    </script>
+</body>
+</html>
